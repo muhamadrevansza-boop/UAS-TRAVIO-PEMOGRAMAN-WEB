@@ -1,0 +1,404 @@
+/* ============================================================
+   TRAVIO – RESPONSIVE MEDIA QUERIES
+   Covers: login, dashboard (index), destination, booking, profile
+   Breakpoints: 1200 | 992 | 768 | 576 | 480 | 375
+   ============================================================ */
+
+/* ──────────────────────────────────────────────
+   1. GLOBAL / LAYOUT (sidebar + main-content)
+   ────────────────────────────────────────────── */
+
+/* Sidebar overlay on mobile */
+@media (max-width: 1199.98px) {
+    .sidenav {
+        transform: translateX(-17.125rem);
+        transition: transform .2s ease-in-out;
+    }
+    .g-sidenav-pinned .sidenav {
+        transform: translateX(0);
+    }
+    .main-content {
+        margin-left: 0 !important;
+        border-radius: 0 !important;
+    }
+}
+
+/* ──────────────────────────────────────────────
+   2. LOGIN PAGE
+   ────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+    .login-card {
+        width: 92%;
+        padding: 28px 20px;
+    }
+    .login-card .input-box {
+        width: 95%;
+    }
+    .login-card button {
+        width: 95%;
+    }
+    .error-popup {
+        min-width: unset;
+        width: 92%;
+        left: 4%;
+        transform: translateX(0) translateY(-120px);
+    }
+    .error-popup.show {
+        transform: translateX(0) translateY(0);
+    }
+}
+
+/* ──────────────────────────────────────────────
+   3. DASHBOARD / INDEX PAGE
+   ────────────────────────────────────────────── */
+
+/* Header hero */
+@media (max-width: 1200px) {
+    header { width: 90%; }
+    .offers { width: 82%; }
+    .destination { width: 55%; }
+}
+
+@media (max-width: 1100px) {
+    header { width: 95%; }
+    .offers { width: 95%; }
+    .destination { width: 60%; }
+
+    header .trip_bx .travel_bx .cards {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 8px;
+    }
+    header .trip_bx .travel_bx .cards .card {
+        min-width: 200px;
+        margin-right: 10px;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 992px) {
+    header .content {
+        flex-direction: column;
+    }
+    header .content .cont_bx {
+        width: 100%;
+        text-align: center;
+    }
+    header .trip_bx {
+        width: 100%;
+    }
+    .offers { width: 100%; }
+    .destination { width: 80%; }
+}
+
+@media (max-width: 768px) {
+    header { width: 100%; padding: 16px; }
+
+    header .content .cont_bx h1 {
+        font-size: 22px;
+        width: 100%;
+    }
+    header .content .cont_bx p {
+        font-size: 13px;
+        width: 100%;
+    }
+
+    .offers { width: 100%; margin-top: 0; }
+    .offers h1 { font-size: 20px; }
+    .offers .cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .destination {
+        width: 100%;
+        flex-direction: column-reverse;
+    }
+    .destination .des_bx,
+    .destination .img_bx {
+        width: 100%;
+        position: relative;
+    }
+
+    /* Footer subscribe */
+    footer h2 { font-size: 20px; }
+    footer p  { font-size: 13px; }
+    footer ul {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    footer ul li { margin-right: 16px; }
+    footer .input {
+        flex-direction: column;
+        gap: 10px;
+    }
+    footer .input input,
+    footer .input button {
+        width: 100%;
+        border-radius: 8px;
+    }
+}
+
+@media (max-width: 576px) {
+    .offers .cards {
+        grid-template-columns: 1fr;
+    }
+    .destination .des_bx ul {
+        columns: 2;
+    }
+    footer ul li h6 { font-size: 9px; }
+}
+
+@media (max-width: 411px) {
+    .destination .img_bx .msg:nth-child(2) { left: 50%; }
+    footer ul li { margin-right: 14px; }
+}
+
+@media (max-width: 375px) {
+    .offers { margin-top: 8px; }
+}
+
+/* ──────────────────────────────────────────────
+   4. DESTINATION PAGE
+   ────────────────────────────────────────────── */
+
+@media (max-width: 992px) {
+    /* Search hero: stack columns */
+    .dest-hero .row { flex-direction: column; }
+    .dest-hero .col-md-4 {
+        text-align: left !important;
+        margin-top: 16px;
+    }
+    .dest-stat-chip { font-size: 12px; padding: 4px 12px; }
+    .dest-search-input { font-size: 13px; }
+}
+
+@media (max-width: 768px) {
+    /* 2 cards per row */
+    #destinationsGrid .col-lg-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    .category-tab { font-size: 12px; padding: 5px 14px; }
+}
+
+@media (max-width: 576px) {
+    /* 1 card per row */
+    #destinationsGrid .col-lg-3,
+    #destinationsGrid .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .dest-hero .card-body { padding: 20px 16px !important; }
+    .dest-search-wrap { max-width: 100%; }
+    .dest-img-wrap { height: 160px; }
+
+    /* Detail modal full-width image */
+    .dest-modal-img { height: 180px; }
+}
+
+/* ──────────────────────────────────────────────
+   5. BOOKING PAGE
+   ────────────────────────────────────────────── */
+
+@media (max-width: 992px) {
+    /* 2 cards per row */
+    #packagesContainer .col-lg-4 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    .booking-hero .row { flex-direction: column; }
+    .booking-hero .col-md-5 {
+        text-align: left !important;
+        margin-top: 12px;
+    }
+    .booking-stats { justify-content: flex-start !important; }
+}
+
+@media (max-width: 768px) {
+    /* Filter bar: stack */
+    .card .row.g-2 > [class*="col-md"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .card .row.g-2 .col-md-2.text-end {
+        text-align: left !important;
+    }
+
+    /* Table: horizontal scroll */
+    .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table th, .table td { white-space: nowrap; }
+
+    .stat-box { min-width: 70px; padding: 8px 14px; }
+}
+
+@media (max-width: 576px) {
+    /* 1 card per row */
+    #packagesContainer .col-lg-4,
+    #packagesContainer .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .pkg-img-wrap { height: 160px; }
+    .booking-hero .card-body { padding: 20px 16px !important; }
+
+    /* Modal: full screen feel */
+    .modal-dialog { margin: 10px; }
+}
+
+/* ──────────────────────────────────────────────
+   6. PROFILE PAGE
+   ────────────────────────────────────────────── */
+
+@media (max-width: 992px) {
+    /* Stack personal info + right column */
+    .col-lg-5,
+    .col-lg-7 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-cover { height: 120px; }
+    .profile-avatar { width: 72px; height: 72px; }
+    .profile-avatar-wrap { margin-top: -36px; }
+
+    .profile-info .d-flex.justify-content-between {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 12px;
+    }
+
+    /* Cards: stack on mobile */
+    .col-md-6 { flex: 0 0 100%; max-width: 100%; }
+
+    /* Refund balance boxes */
+    .col-6 { flex: 0 0 100%; max-width: 100%; }
+}
+
+@media (max-width: 576px) {
+    .profile-cover { height: 100px; }
+    .credit-card-display { padding: 16px; min-height: 90px; }
+    .points-count { font-size: 2rem; }
+
+    /* Refund table */
+    .table-responsive table { font-size: 12px; }
+}
+
+/* ──────────────────────────────────────────────
+   7. NAVBAR RESPONSIVE
+   ────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .navbar-main .container-fluid {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    /* Hide search bar on small screens */
+    .navbar-main .input-group {
+        display: none;
+    }
+    .navbar-main .navbar-collapse {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* ──────────────────────────────────────────────
+   8. UTILITY — prevent horizontal overflow
+   ────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    body { overflow-x: hidden; }
+    .container-fluid { padding-left: 12px !important; padding-right: 12px !important; }
+    .row { margin-left: 0 !important; margin-right: 0 !important; }
+}
+
+/* ──────────────────────────────────────────────
+   9. HAMBURGER BUTTON & SIDEBAR OVERLAY
+   ────────────────────────────────────────────── */
+
+/* Hamburger button — hidden on desktop */
+.hamburger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s;
+    flex-shrink: 0;
+}
+.hamburger-btn:hover {
+    background: rgba(0,0,0,.06);
+}
+.hamburger-btn span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: #344767;
+    transition: transform .3s ease, opacity .3s ease, width .3s ease;
+    transform-origin: center;
+}
+.hamburger-btn span:nth-child(1) { width: 22px; }
+.hamburger-btn span:nth-child(2) { width: 16px; }
+.hamburger-btn span:nth-child(3) { width: 22px; }
+
+/* Animated X when open */
+.hamburger-btn.is-open span:nth-child(1) {
+    width: 22px;
+    transform: translateY(7px) rotate(45deg);
+}
+.hamburger-btn.is-open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.hamburger-btn.is-open span:nth-child(3) {
+    width: 22px;
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Show hamburger only on screens < 1200px */
+@media (max-width: 1199.98px) {
+    .hamburger-btn {
+        display: flex;
+    }
+}
+
+/* Dark backdrop overlay */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1049; /* just below sidebar z-index */
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    transition: opacity .25s ease;
+    opacity: 0;
+}
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+    animation: fadeOverlay .25s ease forwards;
+}
+@keyframes fadeOverlay {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Ensure sidebar slides in smoothly above overlay */
+@media (max-width: 1199.98px) {
+    .sidenav {
+        z-index: 1050;
+        transition: transform .28s cubic-bezier(.4,0,.2,1);
+    }
+}

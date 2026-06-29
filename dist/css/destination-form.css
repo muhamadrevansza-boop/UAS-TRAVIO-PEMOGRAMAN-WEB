@@ -1,0 +1,27 @@
+.destination-form-card {
+    max-width: 920px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(16, 24, 40, 0.12);
+}
+.destination-form-card h3 {
+    font-size: 1.75rem;
+}
+.destination-form-card .form-label {
+    font-weight: 600;
+    color: #344767;
+}
+.destination-form-card .form-control {
+    border-radius: 14px;
+    border: 1px solid #e9ecef;
+    background: #f8fafc;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+.destination-form-card .form-control:focus {
+    border-color: #5e72e4;
+    box-shadow: 0 0 0 0.2rem rgba(94, 114, 228, 0.15);
+}
+.destination-form-card button.btn {
+    border-radius: 16px;
+}

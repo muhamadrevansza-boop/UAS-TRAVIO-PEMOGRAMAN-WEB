@@ -1,0 +1,78 @@
+.travio-hamburger {
+    display: none;
+    /* hidden on desktop */
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5px;
+    width: 38px;
+    height: 38px;
+    padding: 8px 7px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-right: 10px;
+    transition: background .15s;
+}
+
+.travio-hamburger:hover {
+    background: rgba(52, 71, 103, .08);
+}
+
+.travio-hamburger span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: #344767;
+    transition: all .3s cubic-bezier(.4, 0, .2, 1);
+}
+
+.travio-hamburger span:nth-child(1) {
+    width: 20px;
+}
+
+.travio-hamburger span:nth-child(2) {
+    width: 14px;
+}
+
+.travio-hamburger span:nth-child(3) {
+    width: 20px;
+}
+
+/* Animasi jadi X */
+.travio-hamburger.open span:nth-child(1) {
+    width: 20px;
+    transform: translateY(7px) rotate(45deg);
+}
+
+.travio-hamburger.open span:nth-child(2) {
+    opacity: 0;
+    width: 0;
+}
+
+.travio-hamburger.open span:nth-child(3) {
+    width: 20px;
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Tampil di bawah 1200px */
+@media (max-width: 1199.98px) {
+    .travio-hamburger {
+        display: flex;
+    }
+}
+
+/* Overlay */
+.travio-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1049;
+    background: rgba(0, 0, 0, .4);
+}
+
+.travio-overlay.show {
+    display: block;
+}

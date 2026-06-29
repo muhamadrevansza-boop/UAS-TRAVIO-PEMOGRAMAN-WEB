@@ -1,0 +1,98 @@
+/* ===== BOOKING PAGE ===== */
+
+/* Hero Banner */
+.booking-hero {
+    background: linear-gradient(135deg, #0f3460 0%, #533483 60%, #e94560 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+.booking-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('../dist/img/plane.jpg') right center / cover no-repeat;
+    opacity: .12;
+}
+.booking-hero .card-body { position: relative; z-index: 1; }
+
+.stat-box {
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    padding: 12px 20px;
+    min-width: 90px;
+}
+
+/* Package Card */
+.booking-pkg-card {
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+}
+.booking-pkg-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,.14) !important;
+}
+
+.pkg-img-wrap {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+.pkg-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+}
+.booking-pkg-card:hover .pkg-img-wrap img {
+    transform: scale(1.06);
+}
+
+.pkg-days-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(0,0,0,.65);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+.pkg-seats-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #f44335;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .6; }
+}
+
+/* Booking summary box */
+.booking-summary-box {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-left: 4px solid #344767;
+}
+
+/* Table */
+.table th { font-size: 11px; padding: 12px 16px; }
+.table td { font-size: 13px; padding: 10px 16px; vertical-align: middle; }
+
+/* Filter select */
+.form-select {
+    border: 1px solid #d2d6da;
+    border-radius: 8px;
+    font-size: 13px;
+    padding: 8px 12px;
+}
